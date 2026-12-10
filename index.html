@@ -1,0 +1,568 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SAN GYM</title>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --fondo: #0f0f12;
+      --tarjeta: #1a1a20;
+      --borde: #2a2a33;
+      --texto: #f1f1f1;
+      --gris: #a0a0ab;
+      --acento: #ff5722;
+      --acento2: #ffb300;
+      --ok: #4caf50;
+    }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { font-family: 'Poppins', sans-serif; background: var(--fondo); color: var(--texto); line-height: 1.6; }
+    h1, h2, h3 { font-family: 'Bebas Neue', sans-serif; letter-spacing: 1px; }
+
+    /* ---------- MENÚ ---------- */
+    header {
+      position: sticky; top: 0; z-index: 100;
+      background: rgba(15,15,18,.95); border-bottom: 1px solid var(--borde);
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 14px 5%;
+    }
+    .logo { font-family: 'Bebas Neue'; font-size: 2rem; color: var(--acento); }
+    .logo span { color: var(--texto); }
+    nav ul { list-style: none; display: flex; gap: 22px; }
+    nav a { color: var(--texto); text-decoration: none; font-size: .9rem; transition: .3s; }
+    nav a:hover { color: var(--acento); }
+    .menu-btn { display: none; background: none; border: none; color: var(--texto); font-size: 1.8rem; cursor: pointer; }
+
+    /* ---------- PORTADA ---------- */
+    .hero {
+      min-height: 85vh; display: flex; flex-direction: column; justify-content: center; align-items: center;
+      text-align: center; padding: 40px 16px;
+      background: radial-gradient(circle at 30% 30%, rgba(255,87,34,.25), transparent 50%),
+                  radial-gradient(circle at 70% 70%, rgba(255,179,0,.15), transparent 50%);
+    }
+    .hero h1 { font-size: clamp(3.5rem, 12vw, 8rem); line-height: 1; }
+    .hero h1 span { color: var(--acento); }
+    .hero p { color: var(--gris); max-width: 560px; margin: 16px 0 28px; }
+    .btn {
+      background: var(--acento); color: #fff; border: none; padding: 12px 28px; border-radius: 30px;
+      font-weight: 600; cursor: pointer; text-decoration: none; transition: .3s; font-family: inherit; font-size: 1rem;
+    }
+    .btn:hover { background: var(--acento2); transform: translateY(-2px); }
+
+    /* ---------- SECCIONES ---------- */
+    section { padding: 80px 5%; }
+    section:nth-child(even) { background: #131317; }
+    .titulo { text-align: center; margin-bottom: 40px; }
+    .titulo h2 { font-size: 3rem; }
+    .titulo h2 span { color: var(--acento); }
+    .titulo p { color: var(--gris); }
+    .tarjeta { background: var(--tarjeta); border: 1px solid var(--borde); border-radius: 14px; padding: 24px; }
+    .grid { display: grid; gap: 20px; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
+    input, select {
+      width: 100%; padding: 12px; margin: 6px 0 14px; background: var(--fondo); color: var(--texto);
+      border: 1px solid var(--borde); border-radius: 8px; font-family: inherit; font-size: 1rem;
+    }
+    label { font-size: .9rem; color: var(--gris); }
+
+    /* ---------- RESERVAS ---------- */
+    .reservas-box { display: grid; gap: 24px; grid-template-columns: 1fr 1fr; max-width: 1000px; margin: auto; }
+    .dias { display: grid; grid-template-columns: repeat(auto-fill, minmax(90px, 1fr)); gap: 10px; margin: 8px 0 16px; }
+    .dia {
+      background: var(--fondo); border: 1px solid var(--borde); border-radius: 10px; padding: 10px; text-align: center;
+      cursor: pointer; transition: .2s; font-size: .85rem;
+    }
+    .dia b { display: block; font-size: 1.3rem; }
+    .dia:hover { border-color: var(--acento); }
+    .dia.activo { background: var(--acento); border-color: var(--acento); }
+    .dia.cerrado { opacity: .35; cursor: not-allowed; }
+    .lista-reservas { list-style: none; }
+    .lista-reservas li {
+      display: flex; justify-content: space-between; align-items: center; gap: 10px;
+      background: var(--fondo); padding: 12px; border-radius: 8px; margin-bottom: 10px; border-left: 4px solid var(--acento);
+    }
+    .lista-reservas button { background: none; border: 1px solid #e53935; color: #e53935; border-radius: 6px; padding: 4px 10px; cursor: pointer; }
+    .mensaje { margin-top: 10px; font-size: .9rem; }
+
+    /* ---------- MÁQUINAS ---------- */
+    .filtros { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; margin-bottom: 30px; }
+    .filtro {
+      background: var(--tarjeta); color: var(--texto); border: 1px solid var(--borde); padding: 8px 18px;
+      border-radius: 20px; cursor: pointer; font-family: inherit;
+    }
+    .filtro.activo { background: var(--acento); border-color: var(--acento); }
+    .maquina { text-align: center; transition: .3s; }
+    .maquina:hover { transform: translateY(-5px); border-color: var(--acento); }
+    .maquina .icono { font-size: 3rem; }
+    .maquina h3 { font-size: 1.5rem; margin: 8px 0 4px; }
+    .etiqueta { display: inline-block; background: rgba(255,87,34,.15); color: var(--acento); padding: 2px 12px; border-radius: 12px; font-size: .8rem; margin-bottom: 8px; }
+    .maquina p { color: var(--gris); font-size: .9rem; }
+
+    /* ---------- IMC ---------- */
+    .imc-box { max-width: 520px; margin: auto; }
+    .resultado { text-align: center; margin-top: 20px; display: none; }
+    .resultado .numero { font-family: 'Bebas Neue'; font-size: 4rem; color: var(--acento); }
+    .barra { display: flex; height: 12px; border-radius: 6px; overflow: hidden; margin: 14px 0 6px; }
+    .barra div { flex: 1; }
+    .barra-leyenda { display: flex; justify-content: space-between; font-size: .7rem; color: var(--gris); }
+
+    /* ---------- RUTINAS ---------- */
+    .tabs { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; margin-bottom: 30px; }
+    .rutina-box { max-width: 800px; margin: auto; }
+    table { width: 100%; border-collapse: collapse; }
+    th, td { padding: 12px; text-align: left; border-bottom: 1px solid var(--borde); }
+    th { color: var(--acento); font-weight: 600; font-size: .85rem; text-transform: uppercase; }
+    .consejo { margin-top: 16px; padding: 12px; background: rgba(255,179,0,.1); border-left: 4px solid var(--acento2); border-radius: 6px; font-size: .9rem; }
+
+    /* ---------- BAILOTERAPIA ---------- */
+    .semana { display: grid; grid-template-columns: repeat(7, 1fr); gap: 10px; max-width: 1000px; margin: auto; }
+    .dia-baile { text-align: center; padding: 20px 8px; border-radius: 12px; background: var(--tarjeta); border: 1px solid var(--borde); }
+    .dia-baile.si { background: linear-gradient(135deg, var(--acento), var(--acento2)); border: none; }
+    .dia-baile h3 { font-size: 1.4rem; }
+    .dia-baile p { font-size: .85rem; }
+    .horario-fijo { text-align: center; margin-top: 30px; }
+    .horario-fijo .hora { font-family: 'Bebas Neue'; font-size: 3rem; color: var(--acento); }
+
+    /* ---------- DIETAS ---------- */
+    .dieta-box { max-width: 900px; margin: auto; }
+    .opciones-peso { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 12px; margin-bottom: 30px; }
+    .opcion-peso { text-align: center; cursor: pointer; transition: .2s; }
+    .opcion-peso:hover, .opcion-peso.activo { border-color: var(--acento); background: rgba(255,87,34,.1); }
+    .opcion-peso h3 { font-size: 1.8rem; color: var(--acento); }
+    .menu-dia { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 14px; margin-top: 16px; }
+    .comida { background: var(--fondo); padding: 14px; border-radius: 10px; }
+    .comida b { color: var(--acento2); }
+    .aviso { font-size: .8rem; color: var(--gris); text-align: center; margin-top: 20px; }
+
+    footer { text-align: center; padding: 30px; color: var(--gris); border-top: 1px solid var(--borde); font-size: .9rem; }
+
+    /* ---------- CELULAR ---------- */
+    @media (max-width: 850px) {
+      .menu-btn { display: block; }
+      nav ul { display: none; position: absolute; top: 64px; left: 0; right: 0; flex-direction: column; background: var(--fondo); padding: 20px; border-bottom: 1px solid var(--borde); }
+      nav ul.abierto { display: flex; }
+      .reservas-box { grid-template-columns: 1fr; }
+      .semana { grid-template-columns: repeat(2, 1fr); }
+      section { padding: 60px 16px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ================= MENÚ ================= -->
+  <header>
+    <div class="logo">SAN <span>GYM</span></div>
+    <button class="menu-btn" onclick="document.querySelector('nav ul').classList.toggle('abierto')">☰</button>
+    <nav>
+      <ul>
+        <li><a href="#reservas">Reservas</a></li>
+        <li><a href="#maquinas">Máquinas</a></li>
+        <li><a href="#imc">IMC</a></li>
+        <li><a href="#rutinas">Rutinas</a></li>
+        <li><a href="#bailoterapia">Bailoterapia</a></li>
+        <li><a href="#dietas">Dietas</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- ================= PORTADA ================= -->
+  <div class="hero">
+    <h1>SAN <span>GYM</span></h1>
+    <p>Entrena con nosotros, reserva tu horario, conoce nuestras máquinas y encuentra la rutina y dieta perfecta para ti.</p>
+    <a href="#reservas" class="btn">Reserva tu día</a>
+  </div>
+
+  <!-- ================= RESERVAS ================= -->
+  <section id="reservas">
+    <div class="titulo">
+      <h2>Reserva tu <span>día</span></h2>
+      <p>Elige el día y la hora en que quieres entrenar (domingos cerrado)</p>
+    </div>
+    <div class="reservas-box">
+      <div class="tarjeta">
+        <label>Elige un día</label>
+        <div class="dias" id="dias"></div>
+        <label>Horario</label>
+        <select id="hora">
+          <option>06:00 - 08:00</option>
+          <option>08:00 - 10:00</option>
+          <option>10:00 - 12:00</option>
+          <option>14:00 - 16:00</option>
+          <option>16:00 - 18:00</option>
+          <option>18:00 - 20:00</option>
+          <option>20:00 - 22:00</option>
+        </select>
+        <label>Tu nombre</label>
+        <input type="text" id="nombre" placeholder="Ej: Juan Pérez">
+        <button class="btn" onclick="reservar()">Reservar</button>
+        <p class="mensaje" id="mensaje"></p>
+      </div>
+      <div class="tarjeta">
+        <h3 style="font-size:1.8rem;margin-bottom:12px">Mis reservas</h3>
+        <ul class="lista-reservas" id="listaReservas"></ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= MÁQUINAS ================= -->
+  <section id="maquinas">
+    <div class="titulo">
+      <h2>Nuestras <span>máquinas</span></h2>
+      <p>Todo el equipo que encontrarás en SAN GYM</p>
+    </div>
+    <div class="filtros" id="filtrosMaquinas"></div>
+    <div class="grid" id="gridMaquinas"></div>
+  </section>
+
+  <!-- ================= IMC ================= -->
+  <section id="imc">
+    <div class="titulo">
+      <h2>Calcula tu <span>masa corporal</span></h2>
+      <p>Índice de Masa Corporal (IMC)</p>
+    </div>
+    <div class="tarjeta imc-box">
+      <label>Peso (kg)</label>
+      <input type="number" id="peso" placeholder="Ej: 70">
+      <label>Estatura (cm)</label>
+      <input type="number" id="altura" placeholder="Ej: 170">
+      <button class="btn" style="width:100%" onclick="calcularIMC()">Calcular</button>
+      <div class="resultado" id="resultadoIMC">
+        <div class="numero" id="valorIMC">0</div>
+        <h3 id="categoriaIMC" style="font-size:1.8rem"></h3>
+        <p id="textoIMC" style="color:var(--gris)"></p>
+        <div class="barra">
+          <div style="background:#42a5f5"></div>
+          <div style="background:#4caf50"></div>
+          <div style="background:#ffb300"></div>
+          <div style="background:#e53935"></div>
+        </div>
+        <div class="barra-leyenda"><span>Bajo &lt;18.5</span><span>Normal</span><span>Sobrepeso 25+</span><span>Obesidad 30+</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= RUTINAS ================= -->
+  <section id="rutinas">
+    <div class="titulo">
+      <h2>Rutinas por <span>grupo muscular</span></h2>
+      <p>Selecciona el músculo que quieres entrenar</p>
+    </div>
+    <div class="tabs" id="tabsRutinas"></div>
+    <div class="tarjeta rutina-box" id="contenidoRutina"></div>
+  </section>
+
+  <!-- ================= BAILOTERAPIA ================= -->
+  <section id="bailoterapia">
+    <div class="titulo">
+      <h2><span>Bailo</span>terapia</h2>
+      <p>4 días a la semana, siempre en el mismo horario</p>
+    </div>
+    <div class="semana" id="semanaBaile"></div>
+    <div class="horario-fijo">
+      <p>Horario fijo</p>
+      <div class="hora">7:00 PM - 8:00 PM</div>
+      <p style="color:var(--gris)">¡Ven con ropa cómoda, agua y muchas ganas de bailar! 💃🕺</p>
+    </div>
+  </section>
+
+  <!-- ================= DIETAS ================= -->
+  <section id="dietas">
+    <div class="titulo">
+      <h2>Dietas para <span>bajar de peso</span></h2>
+      <p>¿Cuánto quieres bajar? Elige una opción</p>
+    </div>
+    <div class="dieta-box">
+      <div class="opciones-peso" id="opcionesPeso"></div>
+      <div class="tarjeta" id="contenidoDieta">
+        <p style="text-align:center;color:var(--gris)">👆 Selecciona cuántos kilos quieres bajar para ver tu dieta recomendada.</p>
+      </div>
+      <p class="aviso">⚠️ Estas dietas son orientativas. Consulta con un nutricionista o médico antes de empezar cualquier plan de alimentación.</p>
+    </div>
+  </section>
+
+  <footer>
+    <p>© 2026 SAN GYM — Todos los derechos reservados 💪</p>
+  </footer>
+
+  <script>
+    /* =====================================================
+       1. RESERVAS
+    ===================================================== */
+    const nombresDias = ['Dom', 'Lun', 'Mar', 'Mié', 'Jue', 'Vie', 'Sáb'];
+    const nombresMeses = ['Ene','Feb','Mar','Abr','May','Jun','Jul','Ago','Sep','Oct','Nov','Dic'];
+    let diaSeleccionado = null;
+    let reservas = [];
+
+    try { reservas = JSON.parse(localStorage.getItem('sangym_reservas')) || []; } catch (e) { reservas = []; }
+
+    function guardarReservas() {
+      try { localStorage.setItem('sangym_reservas', JSON.stringify(reservas)); } catch (e) {}
+    }
+
+    function mostrarDias() {
+      const contenedor = document.getElementById('dias');
+      contenedor.innerHTML = '';
+      const hoy = new Date();
+      for (let i = 0; i < 14; i++) {
+        const fecha = new Date(hoy);
+        fecha.setDate(hoy.getDate() + i);
+        const div = document.createElement('div');
+        const cerrado = fecha.getDay() === 0; // domingo cerrado
+        div.className = 'dia' + (cerrado ? ' cerrado' : '');
+        div.innerHTML = `${nombresDias[fecha.getDay()]}<b>${fecha.getDate()}</b>${nombresMeses[fecha.getMonth()]}`;
+        if (!cerrado) {
+          div.onclick = () => {
+            document.querySelectorAll('.dia').forEach(d => d.classList.remove('activo'));
+            div.classList.add('activo');
+            diaSeleccionado = `${nombresDias[fecha.getDay()]} ${fecha.getDate()} ${nombresMeses[fecha.getMonth()]}`;
+          };
+        }
+        contenedor.appendChild(div);
+      }
+    }
+
+    function reservar() {
+      const nombre = document.getElementById('nombre').value.trim();
+      const hora = document.getElementById('hora').value;
+      const mensaje = document.getElementById('mensaje');
+      if (!diaSeleccionado) { mensaje.style.color = '#e53935'; mensaje.textContent = '⚠️ Elige un día primero.'; return; }
+      if (!nombre) { mensaje.style.color = '#e53935'; mensaje.textContent = '⚠️ Escribe tu nombre.'; return; }
+      reservas.push({ nombre, dia: diaSeleccionado, hora });
+      guardarReservas();
+      mostrarReservas();
+      mensaje.style.color = 'var(--ok)';
+      mensaje.textContent = `✅ ¡Listo ${nombre}! Reservaste el ${diaSeleccionado} de ${hora}.`;
+      document.getElementById('nombre').value = '';
+    }
+
+    function cancelarReserva(i) {
+      reservas.splice(i, 1);
+      guardarReservas();
+      mostrarReservas();
+    }
+
+    function mostrarReservas() {
+      const lista = document.getElementById('listaReservas');
+      if (reservas.length === 0) { lista.innerHTML = '<p style="color:var(--gris)">Aún no tienes reservas.</p>'; return; }
+      lista.innerHTML = reservas.map((r, i) => `
+        <li>
+          <div><strong>${r.nombre}</strong><br><small>${r.dia} · ${r.hora}</small></div>
+          <button onclick="cancelarReserva(${i})">Cancelar</button>
+        </li>`).join('');
+    }
+
+    /* =====================================================
+       2. MÁQUINAS
+    ===================================================== */
+    const maquinas = [
+      { nombre: 'Caminadora', tipo: 'Cardio', icono: '🏃', desc: 'Para caminar o correr con inclinación y velocidad ajustable.' },
+      { nombre: 'Bicicleta estática', tipo: 'Cardio', icono: '🚴', desc: 'Cardio de bajo impacto ideal para quemar calorías.' },
+      { nombre: 'Elíptica', tipo: 'Cardio', icono: '⛷️', desc: 'Trabaja piernas y brazos sin impacto en las rodillas.' },
+      { nombre: 'Escaladora', tipo: 'Cardio', icono: '🪜', desc: 'Simula subir escaleras, excelente para glúteos.' },
+      { nombre: 'Remo', tipo: 'Cardio', icono: '🚣', desc: 'Ejercicio de cuerpo completo: espalda, brazos y piernas.' },
+      { nombre: 'Press de banca', tipo: 'Pecho', icono: '🏋️', desc: 'Banco con barra para desarrollar pecho, hombros y tríceps.' },
+      { nombre: 'Peck deck (mariposa)', tipo: 'Pecho', icono: '🦋', desc: 'Aísla el pectoral con movimiento de apertura.' },
+      { nombre: 'Press inclinado', tipo: 'Pecho', icono: '📐', desc: 'Enfocado en la parte superior del pecho.' },
+      { nombre: 'Jalón al pecho', tipo: 'Espalda', icono: '⬇️', desc: 'Polea alta para dorsales y espalda ancha.' },
+      { nombre: 'Remo sentado en polea', tipo: 'Espalda', icono: '↔️', desc: 'Trabaja la espalda media y romboides.' },
+      { nombre: 'Barra de dominadas', tipo: 'Espalda', icono: '🧗', desc: 'Dominadas asistidas o libres para espalda y bíceps.' },
+      { nombre: 'Prensa de piernas', tipo: 'Piernas', icono: '🦵', desc: 'Cuádriceps, glúteos e isquiotibiales con carga segura.' },
+      { nombre: 'Rack de sentadillas', tipo: 'Piernas', icono: '🏗️', desc: 'Para sentadillas con barra de forma segura.' },
+      { nombre: 'Extensión de piernas', tipo: 'Piernas', icono: '🦿', desc: 'Aísla los cuádriceps.' },
+      { nombre: 'Curl femoral', tipo: 'Piernas', icono: '🔄', desc: 'Trabaja la parte trasera del muslo.' },
+      { nombre: 'Hip thrust', tipo: 'Piernas', icono: '🍑', desc: 'Máquina especializada para glúteos.' },
+      { nombre: 'Pantorrillas', tipo: 'Piernas', icono: '🦶', desc: 'Elevación de talones para gemelos.' },
+      { nombre: 'Press militar', tipo: 'Brazos y hombros', icono: '🙌', desc: 'Desarrolla los hombros (deltoides).' },
+      { nombre: 'Banco Scott', tipo: 'Brazos y hombros', icono: '💪', desc: 'Curl de bíceps con apoyo.' },
+      { nombre: 'Polea de tríceps', tipo: 'Brazos y hombros', icono: '🔽', desc: 'Extensiones con cuerda o barra para tríceps.' },
+      { nombre: 'Mancuernas', tipo: 'Peso libre', icono: '🏋️‍♀️', desc: 'Desde 2 kg hasta 40 kg para todo tipo de ejercicio.' },
+      { nombre: 'Barras olímpicas y discos', tipo: 'Peso libre', icono: '⚫', desc: 'Para levantamientos libres y peso muerto.' },
+      { nombre: 'Kettlebells', tipo: 'Peso libre', icono: '🔔', desc: 'Pesas rusas para ejercicios funcionales.' },
+      { nombre: 'Multifuerza (Smith)', tipo: 'Peso libre', icono: '🔩', desc: 'Barra guiada para sentadillas y press con seguridad.' },
+    ];
+
+    const tiposMaquina = ['Todas', ...new Set(maquinas.map(m => m.tipo))];
+
+    function mostrarFiltros() {
+      const cont = document.getElementById('filtrosMaquinas');
+      cont.innerHTML = tiposMaquina.map((t, i) =>
+        `<button class="filtro ${i === 0 ? 'activo' : ''}" onclick="filtrarMaquinas('${t}', this)">${t}</button>`).join('');
+    }
+
+    function filtrarMaquinas(tipo, boton) {
+      document.querySelectorAll('.filtro').forEach(b => b.classList.remove('activo'));
+      if (boton) boton.classList.add('activo');
+      const lista = tipo === 'Todas' ? maquinas : maquinas.filter(m => m.tipo === tipo);
+      document.getElementById('gridMaquinas').innerHTML = lista.map(m => `
+        <div class="tarjeta maquina">
+          <div class="icono">${m.icono}</div>
+          <h3>${m.nombre}</h3>
+          <span class="etiqueta">${m.tipo}</span>
+          <p>${m.desc}</p>
+        </div>`).join('');
+    }
+
+    /* =====================================================
+       3. IMC
+    ===================================================== */
+    function calcularIMC() {
+      const peso = parseFloat(document.getElementById('peso').value);
+      const altura = parseFloat(document.getElementById('altura').value) / 100;
+      if (!peso || !altura) { alert('Ingresa tu peso y estatura correctamente.'); return; }
+      const imc = peso / (altura * altura);
+      let categoria, texto, color;
+      if (imc < 18.5) { categoria = 'Bajo peso'; color = '#42a5f5'; texto = 'Te recomendamos una rutina de fuerza y una alimentación para ganar masa muscular.'; }
+      else if (imc < 25) { categoria = 'Peso normal'; color = '#4caf50'; texto = '¡Excelente! Mantén tu entrenamiento y buena alimentación.'; }
+      else if (imc < 30) { categoria = 'Sobrepeso'; color = '#ffb300'; texto = 'Combina cardio, pesas y revisa nuestra sección de dietas.'; }
+      else { categoria = 'Obesidad'; color = '#e53935'; texto = 'Te recomendamos consultar a un médico y empezar con ejercicio de bajo impacto.'; }
+      document.getElementById('resultadoIMC').style.display = 'block';
+      document.getElementById('valorIMC').textContent = imc.toFixed(1);
+      document.getElementById('valorIMC').style.color = color;
+      document.getElementById('categoriaIMC').textContent = categoria;
+      document.getElementById('textoIMC').textContent = texto;
+    }
+
+    /* =====================================================
+       4. RUTINAS
+    ===================================================== */
+    const rutinas = {
+      'Pecho': { icono: '🫁', ejercicios: [
+        ['Press de banca plano', '4', '10-12'], ['Press inclinado con mancuernas', '4', '10'],
+        ['Aperturas en peck deck', '3', '12-15'], ['Fondos en paralelas', '3', '10'], ['Flexiones de pecho', '3', 'Al fallo']],
+        consejo: 'Baja la barra de forma controlada y no rebotes en el pecho.' },
+      'Espalda': { icono: '🔙', ejercicios: [
+        ['Jalón al pecho', '4', '10-12'], ['Remo con barra', '4', '10'], ['Remo sentado en polea', '3', '12'],
+        ['Dominadas (asistidas si es necesario)', '3', '8-10'], ['Pull-over en polea', '3', '12']],
+        consejo: 'Junta los omóplatos al final de cada repetición.' },
+      'Piernas': { icono: '🦵', ejercicios: [
+        ['Sentadilla con barra', '4', '10'], ['Prensa de piernas', '4', '12'], ['Extensión de piernas', '3', '15'],
+        ['Curl femoral', '3', '12'], ['Zancadas con mancuernas', '3', '10 por pierna'], ['Elevación de pantorrillas', '4', '20']],
+        consejo: 'Mantén las rodillas alineadas con la punta de los pies.' },
+      'Glúteos': { icono: '🍑', ejercicios: [
+        ['Hip thrust', '4', '12'], ['Sentadilla búlgara', '3', '10 por pierna'], ['Peso muerto rumano', '4', '10'],
+        ['Patada de glúteo en polea', '3', '15'], ['Abducción en máquina', '3', '20']],
+        consejo: 'Aprieta el glúteo 1 segundo arriba en cada repetición.' },
+      'Hombros': { icono: '🙌', ejercicios: [
+        ['Press militar', '4', '10'], ['Elevaciones laterales', '4', '12-15'], ['Elevaciones frontales', '3', '12'],
+        ['Pájaros (deltoides posterior)', '3', '15'], ['Encogimientos con mancuernas', '3', '15']],
+        consejo: 'Usa peso moderado en las elevaciones; la técnica es más importante.' },
+      'Bíceps': { icono: '💪', ejercicios: [
+        ['Curl con barra', '4', '10'], ['Curl alterno con mancuernas', '3', '12'], ['Curl martillo', '3', '12'],
+        ['Curl en banco Scott', '3', '10'], ['Curl concentrado', '3', '12']],
+        consejo: 'No balancees el cuerpo; mantén los codos pegados.' },
+      'Tríceps': { icono: '🔽', ejercicios: [
+        ['Extensión en polea con cuerda', '4', '12'], ['Press francés', '3', '10'], ['Fondos en banco', '3', '12'],
+        ['Patada de tríceps', '3', '12'], ['Press cerrado', '3', '10']],
+        consejo: 'Extiende completamente el brazo en cada repetición.' },
+      'Abdomen': { icono: '🔥', ejercicios: [
+        ['Crunch abdominal', '4', '20'], ['Plancha', '4', '45 segundos'], ['Elevación de piernas', '3', '15'],
+        ['Bicicleta abdominal', '3', '20'], ['Russian twist', '3', '20']],
+        consejo: 'Respira bien: exhala al contraer el abdomen.' },
+    };
+
+    function mostrarTabsRutinas() {
+      const cont = document.getElementById('tabsRutinas');
+      cont.innerHTML = Object.keys(rutinas).map((m, i) =>
+        `<button class="filtro ${i === 0 ? 'activo' : ''}" onclick="mostrarRutina('${m}', this)">${rutinas[m].icono} ${m}</button>`).join('');
+      mostrarRutina('Pecho');
+    }
+
+    function mostrarRutina(musculo, boton) {
+      if (boton) {
+        document.querySelectorAll('#tabsRutinas .filtro').forEach(b => b.classList.remove('activo'));
+        boton.classList.add('activo');
+      }
+      const r = rutinas[musculo];
+      document.getElementById('contenidoRutina').innerHTML = `
+        <h3 style="font-size:2rem;margin-bottom:12px">${r.icono} Rutina de ${musculo}</h3>
+        <table>
+          <tr><th>Ejercicio</th><th>Series</th><th>Repeticiones</th></tr>
+          ${r.ejercicios.map(e => `<tr><td>${e[0]}</td><td>${e[1]}</td><td>${e[2]}</td></tr>`).join('')}
+        </table>
+        <div class="consejo">💡 <strong>Consejo:</strong> ${r.consejo} Descansa 60-90 segundos entre series.</div>`;
+    }
+
+    /* =====================================================
+       5. BAILOTERAPIA (4 días, horario fijo)
+    ===================================================== */
+    const semana = [
+      { dia: 'Lunes', baile: true, estilo: 'Salsa y merengue' },
+      { dia: 'Martes', baile: true, estilo: 'Reggaetón fit' },
+      { dia: 'Miércoles', baile: false },
+      { dia: 'Jueves', baile: true, estilo: 'Zumba' },
+      { dia: 'Viernes', baile: true, estilo: 'Mix latino' },
+      { dia: 'Sábado', baile: false },
+      { dia: 'Domingo', baile: false },
+    ];
+
+    function mostrarBaile() {
+      document.getElementById('semanaBaile').innerHTML = semana.map(d => `
+        <div class="dia-baile ${d.baile ? 'si' : ''}">
+          <h3>${d.dia}</h3>
+          ${d.baile ? `<p>💃 ${d.estilo}</p><p><strong>7:00 PM</strong></p>` : '<p style="color:var(--gris)">Sin clase</p>'}
+        </div>`).join('');
+    }
+
+    /* =====================================================
+       6. DIETAS
+    ===================================================== */
+    const dietas = [
+      { rango: '2 - 5 kg', titulo: 'Dieta de déficit ligero', tiempo: '1 a 2 meses',
+        desc: 'Ideal para bajar esos kilos de más. Reduces porciones y eliminas azúcares y frituras sin dejar de comer de todo.',
+        menu: { 'Desayuno': '2 huevos revueltos, 1 pan integral y café sin azúcar', 'Media mañana': '1 fruta (manzana o pera)',
+                'Almuerzo': 'Pechuga a la plancha, ensalada y media taza de arroz', 'Media tarde': 'Yogur natural',
+                'Cena': 'Sopa de verduras con pollo desmenuzado' } },
+      { rango: '5 - 10 kg', titulo: 'Dieta alta en proteína', tiempo: '2 a 4 meses',
+        desc: 'Prioriza la proteína para mantener tu músculo mientras pierdes grasa. Reduces los carbohidratos en la noche.',
+        menu: { 'Desayuno': 'Omelette de claras con espinaca y avena con canela', 'Media mañana': 'Puñado de almendras',
+                'Almuerzo': 'Pescado al horno, menestra y vegetales al vapor', 'Media tarde': 'Batido de proteína o queso fresco',
+                'Cena': 'Atún con ensalada verde y aguacate' } },
+      { rango: '10 - 20 kg', titulo: 'Dieta mediterránea', tiempo: '4 a 8 meses',
+        desc: 'Un plan sostenible a largo plazo basado en verduras, pescado, aceite de oliva, legumbres y granos integrales.',
+        menu: { 'Desayuno': 'Yogur griego con frutos rojos y semillas de chía', 'Media mañana': 'Zanahoria y pepino en bastones',
+                'Almuerzo': 'Lentejas con verduras y pollo a la plancha', 'Media tarde': 'Una fruta y nueces',
+                'Cena': 'Salmón o tilapia con ensalada y aceite de oliva' } },
+      { rango: 'Más de 20 kg', titulo: 'Plan progresivo supervisado', tiempo: '8 meses o más',
+        desc: 'Cambios graduales de hábitos con apoyo profesional: se eliminan bebidas azucaradas y comida procesada y se controlan las porciones paso a paso.',
+        menu: { 'Desayuno': 'Avena cocida con fruta y un huevo duro', 'Media mañana': 'Gelatina sin azúcar o una fruta',
+                'Almuerzo': 'Medio plato de verduras, carne magra y porción pequeña de papa o arroz', 'Media tarde': 'Té verde y galletas integrales',
+                'Cena': 'Crema de zapallo y pollo a la plancha' } },
+    ];
+
+    function mostrarOpcionesPeso() {
+      document.getElementById('opcionesPeso').innerHTML = dietas.map((d, i) => `
+        <div class="tarjeta opcion-peso" onclick="mostrarDieta(${i}, this)">
+          <p style="color:var(--gris);font-size:.85rem">Quiero bajar</p>
+          <h3>${d.rango}</h3>
+        </div>`).join('');
+    }
+
+    function mostrarDieta(i, el) {
+      document.querySelectorAll('.opcion-peso').forEach(o => o.classList.remove('activo'));
+      el.classList.add('activo');
+      const d = dietas[i];
+      document.getElementById('contenidoDieta').innerHTML = `
+        <h3 style="font-size:2rem;color:var(--acento)">${d.titulo}</h3>
+        <p><strong>Tiempo estimado:</strong> ${d.tiempo}</p>
+        <p style="color:var(--gris);margin:8px 0">${d.desc}</p>
+        <h3 style="font-size:1.4rem;margin-top:16px">🍽️ Menú de ejemplo</h3>
+        <div class="menu-dia">
+          ${Object.entries(d.menu).map(([c, t]) => `<div class="comida"><b>${c}</b><p>${t}</p></div>`).join('')}
+        </div>
+        <div class="consejo">💧 Toma al menos 2 litros de agua al día, duerme bien y combina la dieta con tus rutinas en SAN GYM.</div>`;
+    }
+
+    /* =====================================================
+       INICIAR TODO
+    ===================================================== */
+    mostrarDias();
+    mostrarReservas();
+    mostrarFiltros();
+    filtrarMaquinas('Todas');
+    mostrarTabsRutinas();
+    mostrarBaile();
+    mostrarOpcionesPeso();
+  </script>
+</body>
+</html>
